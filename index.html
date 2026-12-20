@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БАРС | Барбершоп Алматы</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#0b0b0b;color:white;font-family:Arial,sans-serif}
+:root{--gold:#d5aa55}
+
+header{
+padding:20px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#111;
+position:sticky;
+top:0;
+z-index:10;
+}
+.logo{
+font-size:30px;
+font-weight:900;
+letter-spacing:6px;
+color:var(--gold);
+}
+nav{display:flex;gap:22px}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+
+.hero{
+min-height:650px;
+display:flex;
+align-items:center;
+padding:9%;
+background:
+linear-gradient(90deg,#000e,#0005),
+url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600') center/cover;
+}
+.hero h1{
+font-size:clamp(70px,12vw,125px);
+color:var(--gold);
+letter-spacing:8px;
+}
+.hero h2{font-size:30px;margin:20px 0}
+.hero p{color:#ddd;font-size:18px;line-height:1.7;margin-bottom:30px}
+
+.btn{
+display:inline-block;
+background:var(--gold);
+color:#111;
+padding:16px 28px;
+font-weight:bold;
+text-decoration:none;
+border-radius:3px;
+}
+.btn:hover{background:white}
+
+section{padding:85px 8%}
+.title{
+text-align:center;
+color:var(--gold);
+font-size:36px;
+margin-bottom:15px;
+}
+.sub{
+text-align:center;
+color:#999;
+margin-bottom:45px;
+}
+
+.services,.advantages{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+.card{
+background:#191919;
+border:1px solid #333;
+padding:30px;
+text-align:center;
+border-radius:5px;
+}
+.card h3{margin:15px 0}
+.card p{color:#aaa;line-height:1.6}
+.price{
+color:var(--gold);
+font-size:25px;
+font-weight:bold;
+margin-top:20px;
+}
+
+.about{
+background:#161616;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+.about img{width:100%;height:350px;object-fit:cover}
+.about p{color:#ccc;line-height:1.9;margin:20px 0}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+}
+.gallery img{
+width:100%;
+height:280px;
+object-fit:cover;
+border-radius:4px;
+}
+
+.adv{
+background:#191919;
+padding:30px;
+text-align:center;
+}
+.adv h3{color:var(--gold);margin:15px}
+
+.contact{text-align:center;background:#151515}
+.contact p{margin:18px;color:#ccc;font-size:18px}
+.phone{
+color:var(--gold);
+font-size:30px;
+font-weight:bold;
+text-decoration:none;
+}
+
+footer{
+text-align:center;
+background:#080808;
+padding:35px;
+color:#999;
+}
+footer .logo{margin-bottom:15px}
+
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#20c768;
+color:white;
+text-decoration:none;
+padding:16px 22px;
+border-radius:40px;
+font-weight:bold;
+z-index:20;
+}
+
+@media(max-width:700px){
+header{flex-direction:column;gap:15px}
+nav{gap:12px;flex-wrap:wrap;justify-content:center}
+nav a{font-size:12px}
+.hero{min-height:500px}
+.hero h2{font-size:23px}
+section{padding:60px 6%}
+.about{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">БАРС</div>
+<nav>
+<a href="#home">Главная</a>
+<a href="#services">Услуги</a>
+<a href="#about">О нас</a>
+<a href="#gallery">Работы</a>
+<a href="#contact">Контакты</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div>
+<p style="color:#d5aa55;letter-spacing:5px">BARBERSHOP • ALMATY</p>
+<h1>БАРС</h1>
+<h2>МУЖСКОЙ ХАРАКТЕР.<br>БЕЗУПРЕЧНЫЙ СТИЛЬ.</h2>
+<p>Твой стиль начинается здесь.<br>
+Профессиональные мужские стрижки в Алматы.</p>
+<a class="btn" href="#contact">ЗАПИСАТЬСЯ</a>
+</div>
+</div>
+
+<section id="services">
+<h2 class="title">НАШИ УСЛУГИ</h2>
+<p class="sub">Качество в каждой детали</p>
+<div class="services">
+
+<div class="card">
+<h3>✂️ Мужская стрижка</h3>
+<p>Индивидуальный стиль и профессиональная работа.</p>
+<div class="price">5 000 ₸</div>
+</div>
+
+<div class="card">
+<h3>🧔 Борода</h3>
+<p>Оформление и уход за бородой.</p>
+<div class="price">3 000 ₸</div>
+</div>
+
+<div class="card">
+<h3>🔥 Комплекс</h3>
+<p>Стрижка и оформление бороды.</p>
+<div class="price">7 000 ₸</div>
+</div>
+
+<div class="card">
+<h3>👦 Детская стрижка</h3>
+<p>Аккуратная стильная стрижка.</p>
+<div class="price">4 000 ₸</div>
+</div>
+
+</div>
+</section>
+
+<section class="about" id="about">
+<img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900" alt="Барбершоп">
+<div>
+<h2 class="title">О БАРС</h2>
+<p>БАРС — мужской барбершоп в Алматы. Место, где встречаются стиль, качество и настоящая мужская атмосфера.</p>
+<p>Мы создаём индивидуальный образ и уделяем внимание каждой детали.</p>
+<a class="btn" href="#contact">ЖДЁМ ТЕБЯ</a>
+</div>
+</section>
+
+<section>
+<h2 class="title">ПОЧЕМУ БАРС?</h2>
+<p class="sub">Твой комфорт — наш приоритет</p>
+<div class="advantages">
+<div class="adv">
+<h3>✂️ Мастерство</h3>
+<p>Профессиональный подход.</p>
+</div>
+<div class="adv">
+<h3>⭐ Качество</h3>
+<p>Внимание к деталям.</p>
+</div>
+<div class="adv">
+<h3>🖤 Атмосфера</h3>
+<p>Настоящий мужской стиль.</p>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<h2 class="title">НАШИ РАБОТЫ</h2>
+<p class="sub">Стиль говорит сам за себя</p>
+<div class="gallery">
+<img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600" alt="Стрижка">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600" alt="Барбер">
+<img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600" alt="Барбершоп">
+<img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600" alt="Мужской стиль">
+</div>
+</section>
+
+<section class="contact" id="contact">
+<h2 class="title">ЗАПИШИСЬ В БАРС</h2>
+<p>Алматы, Казахстан</p>
+<p>Твой новый стиль начинается здесь.</p>
+<p>Наш телефон:</p>
+
+<a class="phone" href="tel:+77774884884">
+8 777 488 48 84
+</a>
+
+<br><br><br>
+
+<a class="btn"
+href="https://wa.me/77774884884?text=Здравствуйте!%20Хочу%20записаться%20в%20барбершоп%20БАРС">
+ЗАПИСАТЬСЯ В WHATSAPP
+</a>
+</section>
+
+<footer>
+<div class="logo">БАРС</div>
+<p>BARBERSHOP • ALMATY</p>
+<p style="margin-top:15px">© 2026 БАРС. Все права защищены.</p>
+<p style="margin-top:10px">8 777 488 48 84</p>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/77774884884">
+WhatsApp
+</a>
+
+</body>
+</html>
+
+
