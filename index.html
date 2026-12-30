@@ -1,0 +1,2113 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACK BLADE — Premium Barbershop</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap');
+
+:root {
+    --gold: #d4af75;
+    --dark: #090909;
+    --gray: #171717;
+    --white: #f5f5f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+}
+
+::selection {
+    background: var(--gold);
+    color: black;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--gold);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+/* ЗАГРУЗКА */
+
+.loader {
+    position: fixed;
+    inset: 0;
+    background: #080808;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: hideLoader .6s 1.5s forwards;
+}
+
+.loader h1 {
+    font-size: clamp(30px, 7vw, 60px);
+    letter-spacing: 7px;
+    font-family: 'Oswald', sans-serif;
+}
+
+.loader-line {
+    width: 200px;
+    height: 2px;
+    background: #222;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.loader-line::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--gold);
+    animation: loading 1.5s linear forwards;
+}
+
+@keyframes loading {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes hideLoader {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* МЕНЮ */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(8,8,8,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff12;
+    z-index: 100;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.logo small {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    letter-spacing: 5px;
+    color: #aaa;
+    text-align: center;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--gold);
+    color: #090909;
+    padding: 17px 28px;
+    border: 1px solid var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    border-color: white;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--gold);
+}
+
+.btn-outline:hover {
+    background: var(--gold);
+    color: black;
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 28px;
+}
+
+/* ГЛАВНАЯ */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 150px 8% 90px;
+    position: relative;
+    background:
+        linear-gradient(90deg,#000e,#0003),
+        url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1920&q=85')
+        center/cover;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: heroAnimation 1s 1.5s both;
+}
+
+@keyframes heroAnimation {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(55px,9vw,120px);
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    color: #ccc;
+    line-height: 1.9;
+    max-width: 500px;
+    margin-bottom: 35px;
+    font-size: 15px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 8%;
+    color: #bbb;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* БЕГУЩАЯ СТРОКА */
+
+.ticker {
+    overflow: hidden;
+    background: var(--gold);
+    color: black;
+    padding: 18px 0;
+}
+
+.ticker-content {
+    display: flex;
+    width: max-content;
+    animation: ticker 25s linear infinite;
+}
+
+.ticker-content span {
+    padding: 0 30px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+@keyframes ticker {
+    to { transform: translateX(-50%); }
+}
+
+/* ОБЩИЕ СЕКЦИИ */
+
+section {
+    padding: 100px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(35px,6vw,65px);
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.section-heading p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .7s, transform .7s;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* О НАС */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.about-image {
+    position: relative;
+}
+
+.about-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+}
+
+.about-image::after {
+    content: "";
+    position: absolute;
+    inset: 15px -15px -15px 15px;
+    border: 1px solid var(--gold);
+    z-index: -1;
+}
+
+.about h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(35px,5vw,60px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.about p {
+    color: #aaa;
+    line-height: 1.9;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* ПРЕИМУЩЕСТВА */
+
+.features {
+    background: #111;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 30px;
+    padding: 45px 8%;
+    text-align: center;
+}
+
+.feature span {
+    display: block;
+    font-size: 35px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.feature h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.feature p {
+    color: #888;
+    font-size: 12px;
+}
+
+/* УСЛУГИ */
+
+.services {
+    background: #0e0e0e;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background: #181818;
+    border: 1px solid #292929;
+    padding: 35px 25px;
+    transition: .35s;
+}
+
+.service-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-7px);
+}
+
+.service-card .number {
+    color: var(--gold);
+    font-family: 'Oswald', sans-serif;
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    font-size: 13px;
+    color: #999;
+    line-height: 1.8;
+    min-height: 65px;
+}
+
+.service-card .duration {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 15px;
+}
+
+.price {
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 800;
+    margin: 18px 0;
+}
+
+.service-card .btn {
+    width: 100%;
+}
+
+/* АКЦИЯ */
+
+.promo {
+    background:
+        linear-gradient(90deg,#000e,#0008),
+        url('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=1600&q=85')
+        center/cover;
+    text-align: center;
+}
+
+.promo h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(45px,8vw,90px);
+    margin-bottom: 20px;
+}
+
+.promo p {
+    color: #ccc;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* КАТАЛОГ СТРИЖЕК */
+
+.haircut-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.haircut {
+    height: 350px;
+    position: relative;
+    overflow: hidden;
+    background: #181818;
+}
+
+.haircut img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.haircut:hover img {
+    transform: scale(1.1);
+}
+
+.haircut-info {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 60px 25px 25px;
+    background: linear-gradient(transparent,#000e);
+}
+
+.haircut-info h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.haircut-info p {
+    color: #ccc;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* МАСТЕРА */
+
+.masters {
+    background: #111;
+}
+
+.masters-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.master {
+    background: #191919;
+    border: 1px solid #292929;
+    overflow: hidden;
+}
+
+.master img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    filter: grayscale(100%);
+    transition: .5s;
+}
+
+.master:hover img {
+    filter: grayscale(0);
+}
+
+.master-info {
+    text-align: center;
+    padding: 25px;
+}
+
+.master-info h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.master-info p {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* КАЛЬКУЛЯТОР */
+
+.calculator {
+    max-width: 750px;
+    margin: auto;
+    background: #171717;
+    border: 1px solid #333;
+    padding: 35px;
+}
+
+.calc-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+}
+
+.calc-item input {
+    accent-color: var(--gold);
+    width: 20px;
+    height: 20px;
+}
+
+.calc-item span {
+    flex: 1;
+    font-size: 14px;
+}
+
+.calc-item strong {
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.calc-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.calc-total strong {
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.calculator .btn {
+    width: 100%;
+}
+
+/* СЕРТИФИКАТ */
+
+.gift {
+    background: #111;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.gift-card {
+    aspect-ratio: 1.7;
+    background:
+        radial-gradient(ellipse at top right,#39301f,transparent 65%),
+        #0a0a0a;
+    border: 2px solid var(--gold);
+    padding: 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 15px 50px #0008;
+}
+
+.gift-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(22px,4vw,45px);
+    letter-spacing: 3px;
+}
+
+.gift-card p {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.gift-card strong {
+    font-size: clamp(25px,5vw,50px);
+    color: var(--gold);
+}
+
+.gift-text h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(35px,5vw,55px);
+    margin-bottom: 20px;
+}
+
+.gift-text p {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* ГАЛЕРЕЯ */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    cursor: zoom-in;
+    transition: .3s;
+}
+
+.gallery-grid img:hover {
+    opacity: .75;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000e;
+    z-index: 500;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.lightbox button {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 40px;
+}
+
+/* ЗАПИСЬ */
+
+.booking {
+    background:
+        linear-gradient(#000e,#000e),
+        url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600')
+        center/cover;
+}
+
+.booking-form {
+    max-width: 700px;
+    margin: auto;
+    padding: 40px;
+    background: #151515;
+    border: 1px solid #393939;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    color: #bbb;
+    margin-bottom: 10px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 16px;
+    background: #222;
+    border: 1px solid #393939;
+    color: white;
+    outline: none;
+    color-scheme: dark;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--gold);
+}
+
+.booking-form .btn {
+    width: 100%;
+}
+
+.form-note {
+    color: #999;
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 15px;
+}
+
+/* ВОПРОСЫ */
+
+.faq {
+    background: #111;
+}
+
+.faq-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+details {
+    border: 1px solid #333;
+    background: #181818;
+    padding: 22px;
+    margin-bottom: 12px;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+details p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-top: 18px;
+}
+
+/* КОНТАКТЫ */
+
+.contacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.contacts h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 45px;
+    margin-bottom: 25px;
+}
+
+.contacts p {
+    color: #aaa;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.contacts iframe {
+    width: 100%;
+    height: 350px;
+    border: 1px solid #333;
+    filter: grayscale(100%);
+}
+
+.work-status {
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* ПОДВАЛ */
+
+footer {
+    background: #050505;
+    border-top: 1px solid #292929;
+    text-align: center;
+    padding: 45px 6%;
+}
+
+footer p {
+    color: #888;
+    font-size: 12px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.socials a {
+    border: 1px solid #444;
+    padding: 12px 20px;
+    font-size: 12px;
+}
+
+.socials a:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 300;
+    background: #25d366;
+    color: white;
+    padding: 17px 22px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 5px 30px #0009;
+    transition: .3s;
+}
+
+.whatsapp:hover {
+    transform: scale(1.06);
+}
+
+.demo-label {
+    color: #999;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+/* АДАПТАЦИЯ */
+
+@media(max-width:1000px) {
+    nav {
+        gap: 15px;
+    }
+
+    header > .btn {
+        display: none;
+    }
+}
+
+@media(max-width:800px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #111;
+        flex-direction: column;
+        padding: 30px;
+        gap: 25px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .about,
+    .gift,
+    .contacts {
+        grid-template-columns: 1fr;
+    }
+
+    .service-grid,
+    .haircut-grid,
+    .masters-grid,
+    .gallery-grid,
+    .features {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    section {
+        padding: 75px 6%;
+    }
+}
+
+@media(max-width:500px) {
+    .service-grid,
+    .haircut-grid,
+    .masters-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .gallery-grid img {
+        height: 160px;
+    }
+
+    .about-image img {
+        height: 300px;
+    }
+
+    .booking-form,
+    .calculator {
+        padding: 20px;
+    }
+
+    .whatsapp {
+        bottom: 15px;
+        right: 15px;
+    }
+
+    .calc-item span,
+    .calc-item strong {
+        font-size: 12px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ЗАГРУЗКА -->
+
+<div class="loader">
+    <h1>BLACK<span class="gold">BLADE</span></h1>
+    <div class="loader-line"></div>
+</div>
+
+<!-- МЕНЮ -->
+
+<header>
+    <a href="#home" class="logo">
+        BLACK<span class="gold">BLADE</span>
+        <small>PREMIUM BARBERSHOP</small>
+    </a>
+
+    <nav id="navigation">
+        <a href="#home">Главная</a>
+        <a href="#about">О нас</a>
+        <a href="#services">Услуги</a>
+        <a href="#haircuts">Стрижки</a>
+        <a href="#masters">Мастера</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contacts">Контакты</a>
+    </nav>
+
+    <a class="btn" href="#booking">ЗАПИСАТЬСЯ</a>
+
+    <button class="menu-toggle"
+    aria-label="Открыть меню"
+    onclick="toggleMenu()">☰</button>
+</header>
+
+<!-- ГЛАВНАЯ -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            PREMIUM BARBERSHOP — ALMATY
+        </div>
+
+        <h1>
+            ТВОЙ СТИЛЬ.<br>
+            <span class="gold">ТВОИ ПРАВИЛА.</span>
+        </h1>
+
+        <p>
+            BLACK BLADE — территория мужского характера.
+            Создаём стиль, подчёркиваем индивидуальность
+            и уделяем внимание каждой детали.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#booking" class="btn">
+                ЗАПИСАТЬСЯ НА СТРИЖКУ →
+            </a>
+
+            <a href="#services" class="btn btn-outline">
+                СМОТРЕТЬ ЦЕНЫ
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-bottom">
+        ALMATY • KAZAKHSTAN
+    </div>
+</section>
+
+<!-- БЕГУЩАЯ СТРОКА -->
+
+<div class="ticker">
+    <div class="ticker-content">
+        <span>BLACK BLADE ✦</span>
+        <span>PREMIUM QUALITY ✦</span>
+        <span>MEN'S STYLE ✦</span>
+        <span>YOUR RULES ✦</span>
+        <span>BLACK BLADE ✦</span>
+        <span>PREMIUM QUALITY ✦</span>
+        <span>MEN'S STYLE ✦</span>
+        <span>YOUR RULES ✦</span>
+    </div>
+</div>
+
+<!-- О НАС -->
+
+<section class="about reveal" id="about">
+
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=1000&q=85"
+        alt="Интерьер барбершопа">
+    </div>
+
+    <div>
+        <div class="eyebrow">НАША ФИЛОСОФИЯ</div>
+
+        <h2>
+            БОЛЬШЕ, ЧЕМ<br>
+            <span class="gold">ПРОСТО СТРИЖКА</span>
+        </h2>
+
+        <p>
+            Мы объединяем классические традиции
+            барберинга и современные тенденции.
+            Каждый образ создаётся индивидуально.
+        </p>
+
+        <p>
+            Атмосфера, профессиональный подход,
+            качественная косметика и внимание
+            к каждой детали.
+        </p>
+
+        <a href="#masters" class="btn">
+            НАША КОМАНДА
+        </a>
+    </div>
+</section>
+
+<!-- ПРЕИМУЩЕСТВА -->
+
+<div class="features">
+    <div class="feature">
+        <span>✂</span>
+        <h3>Профессионализм</h3>
+        <p>Внимание к деталям</p>
+    </div>
+
+    <div class="feature">
+        <span>♛</span>
+        <h3>Премиальный уход</h3>
+        <p>Качественная косметика</p>
+    </div>
+
+    <div class="feature">
+        <span>◆</span>
+        <h3>Индивидуальность</h3>
+        <p>Подбор твоего стиля</p>
+    </div>
+
+    <div class="feature">
+        <span>☕</span>
+        <h3>Комфорт</h3>
+        <p>Приятная атмосфера</p>
+    </div>
+</div>
+
+<!-- УСЛУГИ -->
+
+<section class="services reveal" id="services">
+
+    <div class="section-heading">
+        <div class="eyebrow">PRICE LIST</div>
+        <h2>НАШИ <span class="gold">УСЛУГИ</span></h2>
+        <p>Выбери свой идеальный образ</p>
+    </div>
+
+    <div class="service-grid" id="serviceGrid"></div>
+
+</section>
+
+<!-- АКЦИЯ -->
+
+<section class="promo reveal">
+
+    <div class="eyebrow">SPECIAL OFFER</div>
+
+    <h2>
+        ПЕРВЫЙ ВИЗИТ<br>
+        <span class="gold">−15%</span>
+    </h2>
+
+    <p>
+        Пример специального предложения
+        для новых клиентов.
+    </p>
+
+    <a href="https://wa.me/77774884884?text=Здравствуйте!%20Хочу%20узнать%20об%20акции%20на%20первый%20визит."
+    target="_blank" rel="noopener noreferrer" class="btn">
+        УЗНАТЬ ОБ АКЦИИ
+    </a>
+
+</section>
+
+<!-- КАТАЛОГ -->
+
+<section id="haircuts" class="reveal">
+
+    <div class="section-heading">
+        <div class="eyebrow">HAIRCUT COLLECTION</div>
+
+        <h2>КАТАЛОГ <span class="gold">СТРИЖЕК</span></h2>
+
+        <p>Найди стиль, который подходит именно тебе</p>
+    </div>
+
+    <div class="haircut-grid">
+
+        <div class="haircut">
+            <img loading="lazy"
+            src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=700&q=85"
+            alt="Пример мужской стрижки">
+
+            <div class="haircut-info">
+                <h3>FADE</h3>
+                <p>Плавный переход длины волос.</p>
+            </div>
+        </div>
+
+        <div class="haircut">
+            <img loading="lazy"
+            src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=700&q=85"
+            alt="Мужская стрижка">
+
+            <div class="haircut-info">
+                <h3>TEXTURED CROP</h3>
+                <p>Современная текстурная стрижка.</p>
+            </div>
+        </div>
+
+        <div class="haircut">
+            <img loading="lazy"
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700&q=85"
+            alt="Мужской образ">
+
+            <div class="haircut-info">
+                <h3>CLASSIC</h3>
+                <p>Элегантная мужская классика.</p>
+            </div>
+        </div>
+
+        <div class="haircut">
+            <img loading="lazy"
+            src="https://images.unsplash.com/photo-1506794778202-cbf6068d4bc1?w=700&q=85"
+            alt="Пример мужского образа">
+
+            <div class="haircut-info">
+                <h3>CAESAR</h3>
+                <p>Короткая стрижка с чёткой формой.</p>
+            </div>
+        </div>
+
+        <div class="haircut">
+            <img loading="lazy"
+            src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=700&q=85"
+            alt="Работа барбера">
+
+            <div class="haircut-info">
+                <h3>BUZZ CUT</h3>
+                <p>Минимализм и практичность.</p>
+            </div>
+        </div>
+
+        <div class="haircut">
+            <img loading="lazy"
+            src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=700&q=85"
+            alt="Мужской стиль">
+
+            <div class="haircut-info">
+                <h3>UNDERCUT</h3>
+                <p>Контраст коротких боков и длинного верха.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- МАСТЕРА -->
+
+<section class="masters reveal" id="masters">
+
+    <div class="section-heading">
+        <div class="eyebrow">OUR TEAM</div>
+        <h2>НАШИ <span class="gold">МАСТЕРА</span></h2>
+        <p>Команда мужского стиля</p>
+    </div>
+
+    <div class="masters-grid">
+
+        <div class="master">
+            <img loading="lazy"
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=700&q=85"
+            alt="Фото для карточки мастера">
+
+            <div class="master-info">
+                <h3>АРТЁМ</h3>
+                <p>TOP BARBER</p>
+
+                <button class="btn btn-outline"
+                onclick="chooseMaster('Артём')">
+                    ЗАПИСАТЬСЯ
+                </button>
+            </div>
+        </div>
+
+        <div class="master">
+            <img loading="lazy"
+            src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=700&q=85"
+            alt="Фото для карточки мастера">
+
+            <div class="master-info">
+                <h3>АЛИХАН</h3>
+                <p>SENIOR BARBER</p>
+
+                <button class="btn btn-outline"
+                onclick="chooseMaster('Алихан')">
+                    ЗАПИСАТЬСЯ
+                </button>
+            </div>
+        </div>
+
+        <div class="master">
+            <img loading="lazy"
+            src="https://images.unsplash.com/photo-1506794778202-cbf6068d4bc1?w=700&q=85"
+            alt="Фото для карточки мастера">
+
+            <div class="master-info">
+                <h3>ТИМУР</h3>
+                <p>BARBER</p>
+
+                <button class="btn btn-outline"
+                onclick="chooseMaster('Тимур')">
+                    ЗАПИСАТЬСЯ
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- КАЛЬКУЛЯТОР -->
+
+<section id="calculator" class="reveal">
+
+    <div class="section-heading">
+        <div class="eyebrow">CALCULATE YOUR PRICE</div>
+
+        <h2>
+            КАЛЬКУЛЯТОР <span class="gold">ЦЕН</span>
+        </h2>
+
+        <p>Выбери необходимые услуги</p>
+    </div>
+
+    <div class="calculator">
+
+        <div id="calcItems"></div>
+
+        <div class="calc-total">
+            <span>ИТОГО:</span>
+            <strong id="total">0 ₸</strong>
+        </div>
+
+        <button class="btn" onclick="bookSelected()">
+            ЗАПИСАТЬСЯ НА ВЫБРАННЫЕ УСЛУГИ
+        </button>
+
+    </div>
+</section>
+
+<!-- СЕРТИФИКАТ -->
+
+<section class="gift reveal">
+
+    <div class="gift-card">
+        <h3>BLACK<span class="gold">BLADE</span></h3>
+        <p>GIFT CERTIFICATE</p>
+        <strong>15 000 ₸</strong>
+        <p>PREMIUM BARBERSHOP</p>
+    </div>
+
+    <div class="gift-text">
+
+        <div class="eyebrow">PERFECT GIFT</div>
+
+        <h2>
+            ПОДАРОЧНЫЙ<br>
+            <span class="gold">СЕРТИФИКАТ</span>
+        </h2>
+
+        <p>
+            Подари близкому человеку возможность
+            создать новый стиль. Уточни доступные
+            номиналы и условия через WhatsApp.
+        </p>
+
+        <a href="https://wa.me/77774884884?text=Здравствуйте!%20Хочу%20узнать%20о%20подарочном%20сертификате."
+        target="_blank" rel="noopener noreferrer"
+        class="btn">
+            ЗАКАЗАТЬ СЕРТИФИКАТ
+        </a>
+
+    </div>
+</section>
+
+<!-- ГАЛЕРЕЯ -->
+
+<section class="reveal" id="gallery">
+
+    <div class="section-heading">
+        <div class="eyebrow">OUR ATMOSPHERE</div>
+
+        <h2>
+            НАША <span class="gold">ГАЛЕРЕЯ</span>
+        </h2>
+
+        <p>Стиль в каждой детали</p>
+    </div>
+
+    <div class="gallery-grid">
+
+        <img loading="lazy"
+        src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900"
+        alt="Барбершоп">
+
+        <img loading="lazy"
+        src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=900"
+        alt="Интерьер">
+
+        <img loading="lazy"
+        src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900"
+        alt="Работа мастера">
+
+        <img loading="lazy"
+        src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900"
+        alt="Стрижка">
+
+        <img loading="lazy"
+        src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=900"
+        alt="Барберинг">
+
+        <img loading="lazy"
+        src="https://images.unsplash.com/photo-1506794778202-cbf6068d4bc1?w=900"
+        alt="Мужской образ">
+
+    </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+    <button aria-label="Закрыть фото"
+    onclick="closeLightbox()">×</button>
+    <img id="lightboxImage" alt="Увеличенная фотография">
+</div>
+
+<!-- ОНЛАЙН ЗАПИСЬ -->
+
+<section class="booking reveal" id="booking">
+
+    <div class="section-heading">
+        <div class="eyebrow">BOOK YOUR VISIT</div>
+
+        <h2>
+            ОНЛАЙН <span class="gold">ЗАПИСЬ</span>
+        </h2>
+
+        <p>Выбери удобное время и отправь заявку</p>
+    </div>
+
+    <form class="booking-form" id="bookingForm">
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="name">Ваше имя</label>
+                <input id="name" type="text"
+                placeholder="Введите имя" required>
+            </div>
+
+            <div class="field">
+                <label for="phone">Ваш телефон</label>
+                <input id="phone" type="tel"
+                placeholder="+7 777 000 00 00" required>
+            </div>
+
+        </div>
+
+        <div class="field">
+            <label for="service">Выберите услугу</label>
+
+            <select id="service" required>
+                <option value="">Выберите услугу</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="master">Выберите мастера</label>
+
+            <select id="master">
+                <option>Любой мастер</option>
+                <option>Артём</option>
+                <option>Алихан</option>
+                <option>Тимур</option>
+            </select>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="date">Желаемая дата</label>
+                <input id="date" type="date" required>
+            </div>
+
+            <div class="field">
+                <label for="time">Желаемое время</label>
+
+                <select id="time" required>
+                    <option value="">Выберите время</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn" type="submit">
+            ОТПРАВИТЬ ЗАЯВКУ В WHATSAPP
+        </button>
+
+        <p class="form-note">
+            Запись подтверждается администратором.
+            Выбранное время не гарантирует наличие
+            свободного места.
+        </p>
+
+    </form>
+</section>
+
+<!-- ЧАСТЫЕ ВОПРОСЫ -->
+
+<section class="faq reveal">
+
+    <div class="section-heading">
+        <div class="eyebrow">FAQ</div>
+
+        <h2>
+            ЧАСТЫЕ <span class="gold">ВОПРОСЫ</span>
+        </h2>
+    </div>
+
+    <div class="faq-container">
+
+        <details>
+            <summary>Как записаться на стрижку?</summary>
+            <p>
+                Заполните форму на сайте или напишите
+                нам напрямую в WhatsApp.
+            </p>
+        </details>
+
+        <details>
+            <summary>Можно ли выбрать мастера?</summary>
+            <p>
+                Да, при оформлении заявки можно
+                выбрать желаемого мастера.
+            </p>
+        </details>
+
+        <details>
+            <summary>Сколько длится стрижка?</summary>
+            <p>
+                Обычно мужская стрижка занимает
+                от 30 до 60 минут.
+            </p>
+        </details>
+
+        <details>
+            <summary>Можно ли купить сертификат?</summary>
+            <p>
+                Напишите в WhatsApp, чтобы уточнить
+                доступные номиналы и условия.
+            </p>
+        </details>
+
+        <details>
+            <summary>Как отменить запись?</summary>
+            <p>
+                Свяжитесь с администратором
+                через WhatsApp или по телефону.
+            </p>
+        </details>
+
+    </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+
+<section class="contacts reveal" id="contacts">
+
+    <div>
+
+        <div class="eyebrow">CONTACT US</div>
+
+        <h2>ЖДЁМ <span class="gold">ТЕБЯ</span></h2>
+
+        <p>
+            📍 Алматы, Казахстан<br>
+            Адрес уточняется
+        </p>
+
+        <p>
+            🕒 Пример графика работы:<br>
+            Ежедневно с 10:00 до 21:00
+        </p>
+
+        <div class="work-status" id="workStatus"></div>
+
+        <p>
+            📞 <a href="tel:+77774884884">
+                +7 777 488 48 84
+            </a>
+        </p>
+
+        <a class="btn"
+        href="https://wa.me/77774884884"
+        target="_blank" rel="noopener noreferrer">
+            НАПИСАТЬ В WHATSAPP
+        </a>
+
+    </div>
+
+    <iframe
+    src="https://maps.google.com/maps?q=Almaty,Kazakhstan&t=&z=12&ie=UTF8&iwloc=&output=embed"
+    loading="lazy"
+    title="Карта Алматы">
+    </iframe>
+
+</section>
+
+<!-- ПОДВАЛ -->
+
+<footer>
+
+    <div class="logo">
+        BLACK<span class="gold">BLADE</span>
+        <small>PREMIUM BARBERSHOP</small>
+    </div>
+
+    <div class="socials">
+
+        <a href="https://wa.me/77774884884"
+        target="_blank" rel="noopener noreferrer">
+            WhatsApp
+        </a>
+
+        <a href="tel:+77774884884">
+            Позвонить
+        </a>
+
+        <a href="https://2gis.kz/almaty"
+        target="_blank" rel="noopener noreferrer">
+            2ГИС
+        </a>
+
+    </div>
+
+    <p>
+        © <span id="year"></span> BLACK BLADE
+    </p>
+
+    <p>
+        DESIGNED & DEVELOPED BY
+        <strong class="gold">VEXOR WEB</strong>
+    </p>
+
+    <div class="demo-label">
+        Демонстрационный сайт. Цены, мастера,
+        фотографии и предложения представлены
+        для примера.
+    </div>
+
+</footer>
+
+<!-- WHATSAPP -->
+
+<a class="whatsapp"
+href="https://wa.me/77774884884"
+target="_blank"
+rel="noopener noreferrer">
+    ✆ WhatsApp
+</a>
+
+<script>
+
+/* НАСТРОЙКИ */
+
+const whatsappNumber = "77774884884";
+
+const services = [
+    {
+        name: "Мужская стрижка",
+        price: 5000,
+        time: "45 минут",
+        description: "Подбор формы, мытьё головы и укладка."
+    },
+    {
+        name: "Стрижка + борода",
+        price: 8000,
+        time: "60 минут",
+        description: "Комплексный уход и создание законченного образа."
+    },
+    {
+        name: "Моделирование бороды",
+        price: 3500,
+        time: "30 минут",
+        description: "Коррекция формы, контуров и уход за бородой."
+    },
+    {
+        name: "Детская стрижка",
+        price: 4000,
+        time: "40 минут",
+        description: "Современные стрижки для юных клиентов."
+    },
+    {
+        name: "Королевское бритьё",
+        price: 5000,
+        time: "40 минут",
+        description: "Классическое бритьё с горячим полотенцем."
+    },
+    {
+        name: "VIP комплекс",
+        price: 12000,
+        time: "90 минут",
+        description: "Стрижка, борода, уход за лицом и укладка."
+    }
+];
+
+const formatPrice = price =>
+    new Intl.NumberFormat("ru-RU").format(price) + " ₸";
+
+/* СОЗДАНИЕ КАРТОЧЕК */
+
+const serviceGrid = document.getElementById("serviceGrid");
+const calcItems = document.getElementById("calcItems");
+const serviceSelect = document.getElementById("service");
+
+services.forEach((service, index) => {
+
+    const card = document.createElement("div");
+    card.className = "service-card";
+
+    card.innerHTML = `
+        <div class="number">
+            ${String(index + 1).padStart(2,"0")}
+        </div>
+
+        <h3>${service.name}</h3>
+
+        <p>${service.description}</p>
+
+        <div class="duration">
+            ◷ ${service.time}
+        </div>
+
+        <div class="price">
+            ${formatPrice(service.price)}
+        </div>
+
+        <button class="btn btn-outline">
+            ЗАПИСАТЬСЯ
+        </button>
+    `;
+
+    card.querySelector("button")
+    .addEventListener("click", () => {
+        chooseService(service.name);
+    });
+
+    serviceGrid.appendChild(card);
+
+    const option = document.createElement("option");
+
+    option.value = service.name;
+    option.textContent =
+        service.name + " — " + formatPrice(service.price);
+
+    serviceSelect.appendChild(option);
+
+    const label = document.createElement("label");
+    label.className = "calc-item";
+
+    label.innerHTML = `
+        <input type="checkbox" value="${index}">
+        <span>${service.name}</span>
+        <strong>${formatPrice(service.price)}</strong>
+    `;
+
+    label.querySelector("input")
+    .addEventListener("change", calculateTotal);
+
+    calcItems.appendChild(label);
+
+});
+
+/* МЕНЮ */
+
+function toggleMenu() {
+    document.getElementById("navigation")
+    .classList.toggle("active");
+}
+
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navigation")
+        .classList.remove("active");
+    });
+});
+
+/* ВЫБОР УСЛУГИ */
+
+function chooseService(name) {
+
+    serviceSelect.value = name;
+
+    document.getElementById("booking")
+    .scrollIntoView({behavior:"smooth"});
+
+}
+
+/* ВЫБОР МАСТЕРА */
+
+function chooseMaster(name) {
+
+    document.getElementById("master").value = name;
+
+    document.getElementById("booking")
+    .scrollIntoView({behavior:"smooth"});
+
+}
+
+/* КАЛЬКУЛЯТОР */
+
+function getSelectedServices() {
+
+    return Array.from(
+        document.querySelectorAll("#calcItems input:checked")
+    ).map(input => services[Number(input.value)]);
+
+}
+
+function calculateTotal() {
+
+    const total = getSelectedServices()
+    .reduce((sum, service) => sum + service.price, 0);
+
+    document.getElementById("total")
+    .textContent = formatPrice(total);
+
+}
+
+function bookSelected() {
+
+    const selected = getSelectedServices();
+
+    if (!selected.length) {
+        alert("Выберите хотя бы одну услугу.");
+        return;
+    }
+
+    const total = selected.reduce(
+        (sum, service) => sum + service.price, 0
+    );
+
+    const message =
+        "Здравствуйте! Хочу записаться в BLACK BLADE.\n\n" +
+        "Услуги:\n" +
+        selected.map(service =>
+            "• " + service.name +
+            " — " + formatPrice(service.price)
+        ).join("\n") +
+        "\n\nИтого: " + formatPrice(total) +
+        "\nПодскажите доступное время.";
+
+    openWhatsApp(message);
+
+}
+
+/* ДАТА И ВРЕМЯ */
+
+const today = new Date();
+
+const dateParts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Almaty",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
+}).formatToParts(today);
+
+const part = type =>
+    dateParts.find(item => item.type === type).value;
+
+const localDate =
+    part("year") + "-" +
+    part("month") + "-" +
+    part("day");
+
+document.getElementById("date").min = localDate;
+
+document.getElementById("year").textContent =
+    part("year");
+
+const timeSelect = document.getElementById("time");
+
+for (let hour = 10; hour <= 20; hour++) {
+
+    for (let minute of [0, 30]) {
+
+        const time =
+            String(hour).padStart(2,"0") +
+            ":" +
+            String(minute).padStart(2,"0");
+
+        const option = document.createElement("option");
+
+        option.value = time;
+        option.textContent = time;
+
+        timeSelect.appendChild(option);
+    }
+}
+
+/* WHATSAPP */
+
+function openWhatsApp(message) {
+
+    const url =
+        "https://wa.me/" +
+        whatsappNumber +
+        "?text=" +
+        encodeURIComponent(message);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+
+}
+
+/* ФОРМА ЗАПИСИ */
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("name").value.trim();
+
+    const phone =
+        document.getElementById("phone").value.trim();
+
+    const service = serviceSelect.value;
+
+    const master =
+        document.getElementById("master").value;
+
+    const date =
+        document.getElementById("date").value;
+
+    const time =
+        document.getElementById("time").value;
+
+    if (phone.replace(/\D/g,"").length < 10) {
+        alert("Введите корректный номер телефона.");
+        return;
+    }
+
+    if (new Date(date + "T" + time + "+05:00") < new Date()) {
+        alert("Выберите будущую дату и время.");
+        return;
+    }
+
+    const selectedService =
+        services.find(item => item.name === service);
+
+    const message =
+        "Здравствуйте! Хочу записаться в BLACK BLADE.\n\n" +
+        "Имя: " + name + "\n" +
+        "Телефон: " + phone + "\n" +
+        "Услуга: " + service + "\n" +
+        "Стоимость: " +
+        formatPrice(selectedService.price) + "\n" +
+        "Мастер: " + master + "\n" +
+        "Дата: " + date + "\n" +
+        "Время: " + time + "\n\n" +
+        "Подтвердите, пожалуйста, запись.";
+
+    openWhatsApp(message);
+
+});
+
+/* УВЕЛИЧЕНИЕ ФОТО */
+
+const lightbox = document.getElementById("lightbox");
+
+document.querySelectorAll(".gallery-grid img")
+.forEach(img => {
+
+    img.addEventListener("click", () => {
+
+        document.getElementById("lightboxImage").src =
+            img.src;
+
+        lightbox.classList.add("active");
+
+    });
+
+});
+
+function closeLightbox() {
+    lightbox.classList.remove("active");
+}
+
+lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+});
+
+/* АНИМАЦИИ ПРИ ПРОКРУТКЕ */
+
+if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+
+        });
+
+    }, {threshold: 0.08});
+
+    document.querySelectorAll(".reveal")
+    .forEach(element => observer.observe(element));
+
+} else {
+
+    document.querySelectorAll(".reveal")
+    .forEach(element => element.classList.add("visible"));
+
+}
+
+/* РЕЖИМ РАБОТЫ */
+
+function updateWorkStatus() {
+
+    const hour = Number(
+        new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Almaty",
+            hour: "2-digit",
+            hourCycle: "h23"
+        }).format(new Date())
+    );
+
+    const status = document.getElementById("workStatus");
+
+    if (hour >= 10 && hour < 21) {
+
+        status.textContent =
+            "● Открыто по демонстрационному графику";
+
+        status.style.color = "#4ade80";
+
+    } else {
+
+        status.textContent =
+            "● Закрыто по демонстрационному графику";
+
+        status.style.color = "#f87171";
+
+    }
+}
+
+updateWorkStatus();
+
+setInterval(updateWorkStatus, 60000);
+
+</script>
+
+</body>
+</html>
